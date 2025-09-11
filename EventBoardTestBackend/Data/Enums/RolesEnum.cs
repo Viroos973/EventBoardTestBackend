@@ -6,6 +6,6 @@ namespace EventBoardTestBackend.Data.Enums
     { 
         Student, 
         Manager,
-        Deans
+        Deanery
     }
 }

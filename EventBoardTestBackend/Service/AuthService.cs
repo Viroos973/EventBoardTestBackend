@@ -115,7 +115,7 @@ namespace EventBoardTestBackend.Service
         private string GenerateAccessToken(UserDTO user, string[] roles)
         {
             var handler = new JwtSecurityTokenHandler();
-            var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("jAoRAj9kzVPykFATzV1Ye0LJNmdcuB"));
+            var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("jAoRAj9kzVPykFATzV1Ye0LJNmdcuB123456"));
             var signinCredentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
             var now = DateTime.UtcNow;
 
