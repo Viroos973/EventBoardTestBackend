@@ -22,5 +22,7 @@ namespace EventBoardTestBackend.Data.Models
 
         [Required]
         public List<UserRole> UserRoles { get; set; }
+
+        public CompanyManager CompanyManager { get; set; }
     }
 }

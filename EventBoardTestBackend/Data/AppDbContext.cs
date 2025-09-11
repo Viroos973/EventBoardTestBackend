@@ -11,11 +11,24 @@ namespace EventBoardTestBackend.Data
         public DbSet<Role> Roles { get; set; }
         public DbSet<UserRole> UserRoles { get; set; }
         public DbSet<Token> Tokens { get; set; }
+        public DbSet<Company> Companies { get; set; }
+        public DbSet<CompanyManager> CompanyManagers { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<UserRole>().HasKey(e => new { e.UserId, e.RoleId });
+            modelBuilder.Entity<CompanyManager>().HasKey(cm => cm.UserId);
+
+            modelBuilder.Entity<CompanyManager>()
+                .HasOne(cm => cm.User)
+                .WithOne(u => u.CompanyManager)
+                .HasForeignKey<CompanyManager>(cm => cm.UserId);
+
+            modelBuilder.Entity<CompanyManager>()
+                .HasOne(cm => cm.Company)
+                .WithMany(c => c.Manager)
+                .HasForeignKey(cm => cm.CompanyId);
         }
     }
 }

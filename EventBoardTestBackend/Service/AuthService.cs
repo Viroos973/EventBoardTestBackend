@@ -32,7 +32,7 @@ namespace EventBoardTestBackend.Service
 
             if (user == null)
             {
-                throw new BadHttpRequestException("Неверные учетные данные.");
+                throw new BadHttpRequestException("Invalid credentials.");
             }
 
             var roles = user.UserRoles.Select(ur => ur.Role.Name).ToArray();
@@ -75,13 +75,12 @@ namespace EventBoardTestBackend.Service
             };
 
             await _context.Users.AddAsync(newUser);
-            await _context.SaveChangesAsync();
-
             _context.UserRoles.Add(new UserRole()
             {
                 UserId = newUser.Id,
                 RoleId = role.Id
             });
+
             await _context.SaveChangesAsync();
 
             return await Login(new LoginCredintials
@@ -120,12 +119,12 @@ namespace EventBoardTestBackend.Service
             var now = DateTime.UtcNow;
 
             var claims = new List<Claim>
-        {
-            new Claim("UserId", user.Id.ToString()),
-            new Claim("email", user.Email),
-            new Claim("name", user.Name),
-            new Claim("isAproved", user.IsAproved.ToString())
-        };
+            {
+                new Claim("UserId", user.Id.ToString()),
+                new Claim("email", user.Email),
+                new Claim("name", user.Name),
+                new Claim("isAproved", user.IsAproved.ToString())
+            };
 
             foreach (var role in roles)
             {
@@ -143,6 +142,5 @@ namespace EventBoardTestBackend.Service
             var token = handler.CreateToken(tokenDescriptor);
             return handler.WriteToken(token);
         }
-
     }
 }

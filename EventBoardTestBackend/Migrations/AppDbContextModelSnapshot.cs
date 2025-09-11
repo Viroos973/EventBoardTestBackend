@@ -22,6 +22,44 @@ namespace EventBoardTestBackend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.Company", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Companies");
+                });
+
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.CompanyManager", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsAproved")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("CompanyId");
+
+                    b.ToTable("CompanyManagers");
+                });
+
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.Role", b =>
                 {
                     b.Property<Guid>("Id")
@@ -91,6 +129,25 @@ namespace EventBoardTestBackend.Migrations
                     b.ToTable("UserRoles");
                 });
 
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.CompanyManager", b =>
+                {
+                    b.HasOne("EventBoardTestBackend.Data.Models.Company", "Company")
+                        .WithMany("Manager")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EventBoardTestBackend.Data.Models.User", "User")
+                        .WithOne("CompanyManager")
+                        .HasForeignKey("EventBoardTestBackend.Data.Models.CompanyManager", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.UserRole", b =>
                 {
                     b.HasOne("EventBoardTestBackend.Data.Models.Role", "Role")
@@ -110,6 +167,11 @@ namespace EventBoardTestBackend.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.Company", b =>
+                {
+                    b.Navigation("Manager");
+                });
+
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.Role", b =>
                 {
                     b.Navigation("UserRoles");
@@ -117,6 +179,9 @@ namespace EventBoardTestBackend.Migrations
 
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.User", b =>
                 {
+                    b.Navigation("CompanyManager")
+                        .IsRequired();
+
                     b.Navigation("UserRoles");
                 });
 #pragma warning restore 612, 618
