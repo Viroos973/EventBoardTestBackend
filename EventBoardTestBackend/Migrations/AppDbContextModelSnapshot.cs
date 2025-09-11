@@ -60,6 +60,56 @@ namespace EventBoardTestBackend.Migrations
                     b.ToTable("CompanyManagers");
                 });
 
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.Event", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime>("EventDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("RegistrationDeadline")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.EventRegistration", b =>
+                {
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("StudentId", "EventId");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("EventsRegistrations");
+                });
+
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.Role", b =>
                 {
                     b.Property<Guid>("Id")
@@ -148,6 +198,36 @@ namespace EventBoardTestBackend.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.Event", b =>
+                {
+                    b.HasOne("EventBoardTestBackend.Data.Models.Company", "Company")
+                        .WithMany("Events")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.EventRegistration", b =>
+                {
+                    b.HasOne("EventBoardTestBackend.Data.Models.Event", "Event")
+                        .WithMany("Registration")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EventBoardTestBackend.Data.Models.User", "Student")
+                        .WithMany("EventRegistrations")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.UserRole", b =>
                 {
                     b.HasOne("EventBoardTestBackend.Data.Models.Role", "Role")
@@ -169,7 +249,14 @@ namespace EventBoardTestBackend.Migrations
 
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.Company", b =>
                 {
+                    b.Navigation("Events");
+
                     b.Navigation("Manager");
+                });
+
+            modelBuilder.Entity("EventBoardTestBackend.Data.Models.Event", b =>
+                {
+                    b.Navigation("Registration");
                 });
 
             modelBuilder.Entity("EventBoardTestBackend.Data.Models.Role", b =>
@@ -181,6 +268,8 @@ namespace EventBoardTestBackend.Migrations
                 {
                     b.Navigation("CompanyManager")
                         .IsRequired();
+
+                    b.Navigation("EventRegistrations");
 
                     b.Navigation("UserRoles");
                 });

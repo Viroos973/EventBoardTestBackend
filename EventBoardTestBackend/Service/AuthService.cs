@@ -123,7 +123,8 @@ namespace EventBoardTestBackend.Service
                 new Claim("UserId", user.Id.ToString()),
                 new Claim("email", user.Email),
                 new Claim("name", user.Name),
-                new Claim("isAproved", user.IsAproved.ToString())
+                new Claim("isAproved", user.IsAproved.ToString()),
+                new Claim(ClaimTypes.Name, user.Id.ToString())
             };
 
             foreach (var role in roles)

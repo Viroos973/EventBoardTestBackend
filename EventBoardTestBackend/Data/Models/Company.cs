@@ -14,5 +14,6 @@ namespace EventBoardTestBackend.Data.Models
         public string Description { get; set; }
 
         public List<CompanyManager> Manager { get; set; }
+        public List<Event> Events { get; set; }
     }
 }

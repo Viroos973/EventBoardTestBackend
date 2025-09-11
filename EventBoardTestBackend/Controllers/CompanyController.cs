@@ -20,14 +20,10 @@ namespace EventBoardTestBackend.Controllers
         }
 
         [HttpGet]
-        [Authorize]
         public async Task<ActionResult<List<CompanyDTO>>> GetAllCompanies()
         {
             try
             {
-                string token = HttpContext.Request.Headers["Authorization"].ToString().Substring("Bearer ".Length);
-                await _tokenService.CheckToken(token);
-
                 var companies = await _companyService.GetAllCompanies();
 
                 return Ok(companies);
@@ -232,7 +228,7 @@ namespace EventBoardTestBackend.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Deanery")]
+        [Authorize(Roles = "Deanery,Manager")]
         [Route("pending-managers")]
         public async Task<ActionResult<List<CompanyManagerDTO>>> GetPendingManagers()
         {
