@@ -5,6 +5,7 @@ namespace EventBoardTestBackend.Service.Interface
     public interface IEventService
     {
         Task<List<EventDTO>> GetAllEvents();
+        Task<EventDTO?> GetEventById(Guid id);
         Task<ResEventDTO> CreateEvent(CreateEventDTO eventDto, Guid managerUserId);
         Task<ResEventDTO> UpdateEventAsync(Guid id, CreateEventDTO eventDto, Guid myId);
         Task<bool> DeleteEventAsync(Guid id, Guid myId);

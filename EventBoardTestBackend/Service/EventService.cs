@@ -36,10 +36,47 @@ namespace EventBoardTestBackend.Service
                     {
                         Id = er.Student.Id,
                         Name = er.Student.Name,
-                        Email = er.Student.Email
+                        Email = er.Student.Email,
+                        IsAproved = er.Student.IsAproved
                     }).ToList()
                 })
                 .ToListAsync();
+        }
+
+        public async Task<EventDTO?> GetEventById(Guid id)
+        {
+            var events = await _context.Events
+                .Include(e => e.Company)
+                .Include(e => e.Registration)
+                .ThenInclude(er => er.Student)
+                .Where(e => e.Id == id)
+                .Select(e => new EventDTO
+                {
+                    Id = e.Id,
+                    Title = e.Title,
+                    Description = e.Description,
+                    EventDate = e.EventDate,
+                    Location = e.Location,
+                    RegistrationDeadline = e.RegistrationDeadline,
+                    CompanyId = e.CompanyId,
+                    CompanyName = e.Company.Name,
+                    RegisteredStudents = e.Registration
+                        .Select(er => new UserDTO
+                        {
+                            Id = er.Student.Id,
+                            Name = er.Student.Name,
+                            Email = er.Student.Email,
+                            IsAproved = er.Student.IsAproved
+                        }).ToList()
+                })
+                .FirstOrDefaultAsync();
+
+            if (events == null)
+            {
+                throw new KeyNotFoundException(message: "Event not found");
+            }
+
+            return events;
         }
 
         public async Task<ResEventDTO> CreateEvent(CreateEventDTO eventDto, Guid managerUserId)
@@ -147,6 +184,11 @@ namespace EventBoardTestBackend.Service
 
         public async Task<bool> RegisterForEventAsync(Guid eventId, Guid myId)
         {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == myId && u.IsAproved);
+            if (user == null) {
+                throw new KeyNotFoundException(message: "User not found");
+            }
+
             var eventEntity = await _context.Events.FirstOrDefaultAsync(e => e.Id == eventId);
             if (eventEntity == null)
             {
@@ -179,6 +221,12 @@ namespace EventBoardTestBackend.Service
 
         public async Task<bool> UnregisterFromEventAsync(Guid eventId, Guid studentId)
         {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == studentId && u.IsAproved);
+            if (user == null)
+            {
+                throw new KeyNotFoundException(message: "User not found");
+            }
+
             var registration = await _context.EventsRegistrations
                 .FirstOrDefaultAsync(er => er.EventId == eventId && er.StudentId == studentId);
             if (registration == null)

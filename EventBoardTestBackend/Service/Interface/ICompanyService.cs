@@ -6,7 +6,7 @@ namespace EventBoardTestBackend.Service.Interface
     {
         Task<List<CompanyDTO>> GetAllCompanies();
         Task<CompanyDTO> CreateCompany(CreateCompanyDTO companyDto);
-        Task<CompanyDTO> UpdateCompany(Guid id, CreateCompanyDTO companyDto);
+        Task<CompanyDTO> UpdateCompany(Guid id, UpdateCompanyDTO companyDto);
         Task<bool> DeleteCompany(Guid id);
         Task<bool> AssignManagerToCompany(Guid userId, Guid companyId);
         Task<bool> ApproveManager(Guid userId, Guid myId);

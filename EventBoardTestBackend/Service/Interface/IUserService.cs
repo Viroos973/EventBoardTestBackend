@@ -6,6 +6,6 @@ namespace EventBoardTestBackend.Service.Interface
     {
         Task<bool> ApproveUser(Guid userId);
         Task<bool> RejectUser(Guid userId);
-        Task<List<UserDTO>> GetPendingUsers();
+        Task<List<UserWithRoleDTO>> GetPendingUsers();
     }
 }

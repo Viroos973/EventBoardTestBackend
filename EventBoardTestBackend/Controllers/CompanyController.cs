@@ -54,6 +54,14 @@ namespace EventBoardTestBackend.Controllers
                 var company = await _companyService.CreateCompany(companyDto);
                 return Ok(company);
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -66,7 +74,7 @@ namespace EventBoardTestBackend.Controllers
 
         [HttpPut("{id}")]
         [Authorize(Roles = "Deanery")]
-        public async Task<ActionResult<CompanyDTO>> UpdateCompany(Guid id, [FromBody] CreateCompanyDTO companyDto)
+        public async Task<ActionResult<CompanyDTO>> UpdateCompany(Guid id, [FromBody] UpdateCompanyDTO companyDto)
         {
             if (!ModelState.IsValid)
             {
@@ -87,6 +95,14 @@ namespace EventBoardTestBackend.Controllers
                 {
                     Status = "Error",
                     Message = ex.Message
+                });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
                 });
             }
             catch (Exception ex)
@@ -124,6 +140,14 @@ namespace EventBoardTestBackend.Controllers
                     Message = ex.Message
                 });
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -153,6 +177,14 @@ namespace EventBoardTestBackend.Controllers
                 {
                     Status = "Error",
                     Message = ex.Message
+                });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
                 });
             }
             catch (Exception ex)
@@ -186,6 +218,14 @@ namespace EventBoardTestBackend.Controllers
                     Message = ex.Message
                 });
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -217,6 +257,14 @@ namespace EventBoardTestBackend.Controllers
                     Message = ex.Message
                 });
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -239,6 +287,14 @@ namespace EventBoardTestBackend.Controllers
 
                 var managers = await _companyService.GetPendingManagers(Guid.Parse(User.Identity.Name));
                 return Ok(managers);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
             }
             catch (Exception ex)
             {

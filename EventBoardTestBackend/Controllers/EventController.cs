@@ -36,6 +36,32 @@ namespace EventBoardTestBackend.Controllers
             }
         }
 
+        [HttpGet("{id}")]
+        public async Task<ActionResult<List<EventDTO>>> GetEventById(Guid id)
+        {
+            try
+            {
+                var events = await _eventService.GetEventById(id);
+                return Ok(events);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new Responce
+                {
+                    Status = "Error",
+                    Message = ex.Message
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Responce
+                {
+                    Status = "Error",
+                    Message = ex.Message
+                });
+            }
+        }
+
         [HttpPost]
         [Authorize(Roles = "Manager")]
         public async Task<ActionResult<ResEventDTO>> CreateEvent(CreateEventDTO eventDto)
@@ -54,6 +80,14 @@ namespace EventBoardTestBackend.Controllers
                 {
                     Status = "Error",
                     Message = ex.Message
+                });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
                 });
             }
             catch (Exception ex)
@@ -94,6 +128,14 @@ namespace EventBoardTestBackend.Controllers
                     Message = ex.Message
                 });
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -130,6 +172,14 @@ namespace EventBoardTestBackend.Controllers
                 {
                     Status = "Error",
                     Message = ex.Message
+                });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
                 });
             }
             catch (Exception ex)
@@ -171,6 +221,14 @@ namespace EventBoardTestBackend.Controllers
                     Message = ex.Message
                 });
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -199,6 +257,14 @@ namespace EventBoardTestBackend.Controllers
                 {
                     Status = "Error",
                     Message = ex.Message
+                });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
                 });
             }
             catch (Exception ex)

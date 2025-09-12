@@ -112,5 +112,37 @@ namespace EventBoardTestBackend.Controllers
                 });
             }
         }
+
+        [HttpGet]
+        [Authorize]
+        [Route("profile")]
+        public async Task<IActionResult> GetProfile()
+        {
+            try
+            {
+                string token = HttpContext.Request.Headers["Authorization"].ToString().Substring("Bearer ".Length);
+                await _tokenService.CheckToken(token);
+
+                var profile = await _authService.GetUserProfile(Guid.Parse(User.Identity.Name));
+
+                return Ok(profile);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new Responce
+                {
+                    Status = "Error",
+                    Message = ex.Message
+                });
+            }
+        }
     }
 }

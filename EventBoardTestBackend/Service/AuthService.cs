@@ -104,6 +104,28 @@ namespace EventBoardTestBackend.Service
             await _context.SaveChangesAsync();
         }
 
+        public async Task<UserWithRoleDTO> GetUserProfile(Guid userId)
+        {
+            var user = await _context.Users
+                .Include(u => u.UserRoles)
+                .ThenInclude(ur => ur.Role)
+                .FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null)
+            {
+                throw new BadHttpRequestException("User not found.");
+            }
+
+            return new UserWithRoleDTO
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                IsAproved = user.IsAproved,
+                Roles = user.UserRoles.Select(ur => ur.Role.Name).ToList()
+            };
+        }
+
         private async Task<string> PasswordHashing(string password)
         {
             var md5 = MD5.Create();

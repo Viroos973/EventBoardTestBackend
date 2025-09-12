@@ -39,6 +39,14 @@ namespace EventBoardTestBackend.Controllers
                     Message = ex.Message
                 });
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -69,6 +77,14 @@ namespace EventBoardTestBackend.Controllers
                     Message = ex.Message
                 });
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
+            }
             catch (Exception ex)
             {
                 return StatusCode(500, new Responce
@@ -90,6 +106,14 @@ namespace EventBoardTestBackend.Controllers
 
                 var managers = await _userService.GetPendingUsers();
                 return Ok(managers);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Unauthorized(new Responce
+                {
+                    Status = "Error",
+                    Message = "User is not authorized"
+                });
             }
             catch (Exception ex)
             {

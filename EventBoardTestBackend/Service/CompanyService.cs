@@ -47,7 +47,7 @@ namespace EventBoardTestBackend.Service
             };
         }
 
-        public async Task<CompanyDTO> UpdateCompany(Guid id, CreateCompanyDTO companyDto)
+        public async Task<CompanyDTO> UpdateCompany(Guid id, UpdateCompanyDTO companyDto)
         {
             var company = await _context.Companies.FirstOrDefaultAsync(c => c.Id == id);
             if (company == null)
@@ -92,7 +92,7 @@ namespace EventBoardTestBackend.Service
 
         public async Task<bool> AssignManagerToCompany(Guid userId, Guid companyId)
         {
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId);
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId && u.IsAproved);
             if (user == null)
             {
                 throw new KeyNotFoundException(message: "User not found");

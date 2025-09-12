@@ -42,16 +42,19 @@ namespace EventBoardTestBackend.Service
             return true;
         }
 
-        public async Task<List<UserDTO>> GetPendingUsers()
+        public async Task<List<UserWithRoleDTO>> GetPendingUsers()
         {
             return await _context.Users
+                .Include(u => u.UserRoles)
+                .ThenInclude(ur => ur.Role)
                 .Where(cm => !cm.IsAproved)
-                .Select(cm => new UserDTO
+                .Select(cm => new UserWithRoleDTO
                 {
                     Id = cm.Id,
                     Name = cm.Name,
                     Email = cm.Email,
-                    IsAproved = cm.IsAproved
+                    IsAproved = cm.IsAproved,
+                    Roles = cm.UserRoles.Select(u => u.Role.Name).ToList()
                 })
                 .ToListAsync();
         }
